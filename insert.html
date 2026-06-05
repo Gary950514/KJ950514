@@ -1,0 +1,39 @@
+<?php
+// 1. 資料庫連線設定 (請根據你的資料庫帳密修改，預設通常是 root 與空密碼)
+$host = "localhost";
+$username = "root";
+$password = "abcd1234";
+$dbname = "sweet_secret";
+
+$conn = new mysqli($host, $username, $password, $dbname);
+
+// 檢查連線
+if ($conn->connect_error) {
+    die("連線失敗: " . $conn->connect_error);
+}
+
+// 設定資料庫編碼
+$conn->set_charset("utf8mb4");
+
+// 2. 接收表單 POST 過來的資料
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST['name'];
+    $item = $_POST['item'];
+    $type = $_POST['type'];
+
+    // 防止 SQL 注入的安全寫法
+    $stmt = $conn->prepare("INSERT INTO orders (name, item, type) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $name, $item, $type);
+
+    // 3. 執行儲存並自動跳轉
+    if ($stmt->execute()) {
+        $stmt->close();
+        $conn->close();
+        // 儲存成功，立刻跳轉到我的訂單頁面 (home4.1.php)
+        header("Location: home4.1.php");
+        exit();
+    } else {
+        echo "訂單儲存失敗: " . $stmt->error;
+    }
+}
+?>

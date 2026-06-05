@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜秘密 Sweet Secret | 品牌故事</title>
+	    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style type="text/css">
+	/* ==========================================================================
+   1. 核心療癒色系與基礎設定
+   ========================================================================== */
+:root {
+    --cream-bg: #FDFBF7;       /* 溫潤奶油米色 */
+    --cream-card: #F7F3E9;     /* 溫暖卡片深米 */
+    --pink-peach: #FFB7B2;     /* 核心粉桃色 */
+    --pink-hover: #F7A39E;     /* 互動粉桃 */
+    --pink-light: #FFE5E3;     /* 療癒淺粉 */
+    --text-dark: #5C4D4A;      /* 深咖啡色字體 */
+    --text-muted: #8C7A76;     /* 柔和副標字體 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+body {
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    line-height: 1.8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+/* ==========================================================================
+   2. 共用導覽列 (Navbar) & 頁尾 (Footer)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: white;
+    border-bottom: 2px dashed var(--pink-light);
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.navbar .logo span {
+    font-size: 1rem;
+    color: var(--pink-peach);
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover, .navbar nav a.active {
+    color: var(--pink-peach);
+}
+
+footer {
+    background-color: var(--cream-card);
+    text-align: center;
+    padding: 25px 20px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 60px;
+}
+
+/* ==========================================================================
+   3. 各網頁共用元件 (頁首標題、按鈕)
+   ========================================================================== */
+.page-header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: linear-gradient(180deg, var(--pink-light) 0%, var(--cream-bg) 100%);
+}
+
+.page-header h1 {
+    font-size: 2.3rem;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.page-header h1::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--pink-peach);
+    margin: 10px auto 0;
+    border-radius: 10px;
+}
+
+.page-header p {
+    color: var(--text-muted);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--pink-peach);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 183, 178, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: var(--pink-hover);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. 網頁 A：品牌故事 專屬樣式
+   ========================================================================== */
+.about-content {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.about-text {
+    max-width: 750px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.doodle-box {
+    width: 200px;
+    height: 200px;
+    border: 3px dashed var(--pink-peach);
+    border-radius: 48% 52% 45% 55% / 55% 45% 54% 46%; /* 手繪不對稱圓 */
+    margin: 40px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    background-color: white;
+}
+
+/* ==========================================================================
+   5. 網頁 B：精選菜單 專屬樣式
+   ========================================================================== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.menu-item {
+    background-color: var(--cream-card);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    background-color: white;
+    border: 1px solid var(--pink-peach);
+    box-shadow: 0 10px 20px rgba(92, 77, 74, 0.04);
+}
+
+.menu-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.menu-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.menu-item p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.menu-item .price {
+    display: block;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   6. 網頁 C：訂購指引 專屬樣式
+   ========================================================================== */
+.steps-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.step-card {
+    flex: 1;
+    min-width: 250px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(92, 77, 74, 0.02);
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    background-color: var(--pink-light);
+    border: 2px solid var(--pink-peach);
+    border-radius: 50% 45% 52% 48% / 48% 55% 45% 52%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin: 0 auto 15px;
+}
+
+.order-form-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--cream-card);
+    padding: 40px;
+    border-radius: 24px;
+}
+
+.order-form-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #E0DCD5;
+    border-radius: 12px;
+    background-color: white;
+    color: var(--text-dark);
+    outline: none;
+    font-size: 1rem;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--pink-peach);
+}
+
+/* RWD 行動裝置 */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .navbar nav a {
+        margin: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="home.html" class="logo">甜秘密 <span>Sweet Secret</span></a>
+        <nav>
+            <a href="home2.html"class="active">品牌故事</a>
+            <a href="home3.html">精選菜單</a>
+            <a href="home4.html" >訂購指引</a>
+			<a href="home4.1.html">我的訂單</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>專屬的甜蜜秘密</h1>
+        <p>將烘焙的溫度轉化為視覺，傳遞藏在甜點裡最純粹且療癒的秘密心意。</p>
+    </div>
+
+    <main class="container">
+        <div class="about-content">
+            <div class="doodle-box">👩‍🍳</div>
+            <div class="about-text">
+                <p style="margin-bottom: 20px;">本網站旨在打造一個充滿溫度與療癒感的線上空間，核心目的為清晰呈現「甜秘密」的精選菜單與便利的訂購流程。</p>
+                <p>整體色調選用了柔和的奶油米色與粉桃色，並搭配手繪質感的修飾圖形。以溫潤的奶油米色調交織手繪感塗鴉，讓每一位喜愛甜點的朋友，都能在這裡輕鬆探索日常小確幸。</p>
+            </div>
+            <a href="home3.html" class="btn btn-primary">前去探索甜點</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 甜秘密 Sweet Secret. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

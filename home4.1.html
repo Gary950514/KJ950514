@@ -1,0 +1,108 @@
+<?php
+// 1. 連線資料庫
+$host = "localhost";
+$username = "root";
+$password = "abcd1234";
+$dbname = "sweet_secret";
+
+$conn = new mysqli($host, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("連線失敗: " . $conn->connect_error);
+}
+$conn->set_charset("utf8mb4");
+
+// 2. 查詢所有訂單 (最新送出的排在最前面)
+$sql = "SELECT * FROM orders ORDER BY id DESC";
+$result = $conn->query($sql);
+?>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜秘密 Sweet Secret | 我的訂單</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 承襲品牌的療癒系 CSS */
+        :root {
+            --cream-bg: #FDFBF7;
+            --cream-card: #F7F3E9;
+            --pink-peach: #FFB7B2;
+            --pink-light: #FFE5E3;
+            --text-dark: #5C4D4A;
+            --text-muted: #8C7A76;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans TC', sans-serif; }
+        body { background-color: var(--cream-bg); color: var(--text-dark); line-height: 1.8; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background-color: white; border-bottom: 2px dashed var(--pink-light); }
+        .navbar .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--text-dark); }
+        .navbar .logo span { font-size: 1rem; color: var(--pink-peach); margin-left: 5px; }
+        .navbar nav a { text-decoration: none; color: var(--text-dark); margin-left: 25px; font-weight: 500; }
+        .navbar nav a.active { color: var(--pink-peach); }
+
+        .page-header { text-align: center; padding: 40px 20px; background: linear-gradient(180deg, var(--pink-light) 0%, var(--cream-bg) 100%); margin-bottom: 30px; }
+        .page-header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+        
+        /* 訂單卡片設計 */
+        .order-card { background: white; border-radius: 18px; padding: 25px; margin-bottom: 20px; border-left: 5px solid var(--pink-peach); box-shadow: 0 4px 15px rgba(92, 77, 74, 0.02); }
+        .order-id { font-size: 0.85rem; color: var(--text-muted); float: right; }
+        .order-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+        .order-item { background: var(--cream-bg); padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px dashed rgba(140, 122, 118, 0.2); }
+        .order-meta { font-size: 0.9rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+        
+        .no-order { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+        .btn-go { display: inline-block; text-decoration: none; padding: 10px 25px; background: var(--pink-peach); color: white; border-radius: 20px; margin-top: 15px; }
+        footer { text-align: center; padding: 25px; font-size: 0.9rem; color: var(--text-muted); background: var(--cream-card); margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="home.html" class="logo">甜秘密 <span>Sweet Secret</span></a>
+        <nav>
+            <a href="home2.html">品牌故事</a>
+            <a href="home3.html">精選菜單</a>
+            <a href="home4.html" >訂購指引</a>
+			<a href="home4.1.html"class="active">我的訂單</a>
+
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>我的安心預訂紀錄</h1>
+        <p>這裏記錄著您專屬的甜蜜秘密，我們會依約定時間精心為您準備。</p>
+    </div>
+
+    <main class="container">
+        <?php
+        if ($result->num_index > 0 || $result->num_rows > 0) {
+            // 迴圈撈出每筆訂單資料
+            while($row = $result->fetch_assoc()) {
+                echo '<div class="order-card">';
+                echo '  <span class="order-id">訂單編號 #' . $row["id"] . '</span>';
+                echo '  <div class="order-name">👤 訂購人：' . htmlspecialchars($row["name"]) . '</div>';
+                echo '  <div class="order-item">🍰 預訂品項：' . htmlspecialchars($row["item"]) . '</div>';
+                echo '  <div class="order-meta">';
+                echo '    <span>🚗 取貨方式：' . htmlspecialchars($row["type"]) . '</span>';
+                echo '    <span>📅 預訂時間：' . $row["created_at"] . '</span>';
+                echo '  </div>';
+                echo '</div>';
+            }
+        } else {
+            echo '<div class="no-order">';
+            echo '  <p>目前還沒有任何預訂紀錄唷！</p>';
+            echo '  <a href="home4.html" class="btn-go">填寫預訂表單</a>';
+            echo '</div>';
+        }
+        $conn->close();
+        ?>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 甜秘密 Sweet Secret. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

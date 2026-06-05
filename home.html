@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>甜秘密 Sweet Secret | 療癒系手作甜點</title>
+	    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style type="text/css">
+	/* ==========================================================================
+   1. 變數與基礎設定 (與品牌色系結合)
+   ========================================================================== */
+:root {
+    --cream-bg: #FDFBF7;       /* 溫潤奶油米色 (大面積背景) */
+    --cream-card: #F7F3E9;     /* 稍深的奶油米色 (卡片用) */
+    --pink-peach: #FFB7B2;     /* 粉桃色 (主色調、按鈕) */
+    --pink-light: #FFE5E3;     /* 淺粉桃色 (手繪裝飾、次要背景) */
+    --text-dark: #5C4D4A;      /* 深咖啡色 (取代純黑，增加溫暖感) */
+    --text-muted: #8C7A76;    /* 淺咖啡色 (內文、副標) */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* 點擊導覽列滑動效果 */
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   2. 導覽列樣式
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: rgba(253, 251, 247, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+    border-bottom: 2px dashed var(--pink-light); /* 手繪感虛線 */
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.navbar .logo span {
+    font-size: 1rem;
+    color: var(--pink-peach);
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--pink-peach);
+}
+
+/* ==========================================================================
+   3. 主視覺區 (Hero) - 展現手繪療癒感
+   ========================================================================== */
+.hero {
+    position: relative;
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--cream-bg) 0%, var(--pink-light) 100%);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* CSS 手繪質感塗鴉圖形裝飾 */
+.doodle-circle {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 4px solid var(--pink-peach);
+    /* 利用不規則圓角模擬手繪不對稱線條 */
+    border-radius: 48% 52% 45% 55% / 55% 45% 54% 46%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.15;
+    pointer-events: none;
+    animation: rotateDoodle 20s linear infinite;
+}
+
+@keyframes rotateDoodle {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==========================================================================
+   4. 通用區段與按鈕
+   ========================================================================== */
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+/* 標題下方的手繪感小裝飾線 */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--pink-peach);
+    margin: 10px auto 0;
+    border-radius: 10px;
+}
+
+.section-desc {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* 按鈕設計 */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 30px; /* 圓潤感 */
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--pink-peach);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 183, 178, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #f7a39e;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 2px solid var(--pink-peach);
+}
+
+.btn-secondary:hover {
+    background-color: var(--pink-peach);
+    color: white;
+}
+
+/* ==========================================================================
+   5. 各網頁區段細節
+   ========================================================================== */
+
+/* 關於我們 */
+.about-section {
+    padding: 80px 0;
+    background-color: var(--cream-bg);
+}
+
+/* 精選菜單 */
+.menu-section {
+    padding: 80px 0;
+    background-color: #FFFDF9;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.menu-item {
+    background-color: var(--cream-card);
+    padding: 30px;
+    border-radius: 20px; /* 圓潤卡片 */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(140, 122, 118, 0.05);
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(92, 77, 74, 0.05);
+}
+
+.menu-img-placeholder {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 2px dashed var(--pink-peach); /* 手繪風邊框 */
+}
+
+.menu-item h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.menu-item p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.menu-item .price {
+    font-weight: 700;
+    color: var(--pink-peach);
+    font-size: 1.2rem;
+}
+
+/* 訂購流程 */
+.order-section {
+    padding: 80px 0;
+    background-color: var(--cream-bg);
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.step {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.step-num {
+    width: 50px;
+    height: 50px;
+    background-color: var(--pink-light);
+    color: var(--text-dark);
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50% 45% 52% 48% / 48% 55% 45% 52%; /* 手繪感不規則圓 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 2px solid var(--pink-peach);
+}
+
+.step h4 {
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+}
+
+.step p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* 頁尾 */
+footer {
+    background-color: var(--cream-card);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(140, 122, 118, 0.1);
+}
+
+/* ==========================================================================
+   6. RWD 行動裝置優化
+   ========================================================================== */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    .navbar nav a {
+        margin: 0 10px;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .steps-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">甜秘密 <span>Sweet Secret</span></div>
+        <nav>
+            <a href="home2.html">品牌故事</a>
+            <a href="home3.html">精選菜單</a>
+            <a href="home4.html">訂購指引</a>
+			<a href="home4.1.html">我的訂單</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>藏在甜點裡的秘密心意</h1>
+            <p>用溫潤的奶油米色調交織手繪感塗鴉，將烘焙的溫度轉化為視覺，傳遞最純粹且療癒的日常小確幸。</p>
+            <a href="#menu" class="btn-primary">探索甜點</a>
+        </div>
+        <div class="doodle-circle"></div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">關於甜秘密</h2>
+            <p class="section-desc">本網站旨在打造一個充滿溫度與療癒感的線上空間。我們希望透過直覺的視覺排版與貼心的訂購指引，讓每一位喜愛甜點的朋友，都能在這裡輕鬆探索日常小確幸，並享有流暢、安心的預訂體驗，將這份「專屬的甜蜜秘密」完好地傳遞到每個人手中。</p>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">精選菜單</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-img-placeholder">🍰</div>
+                    <h3>經典香草戚風</h3>
+                    <p>靜岡抹茶遇上溫潤鮮奶油，最純粹的療癒滋味。</p>
+                    <span class="price">$ 160</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-placeholder">🍓</div>
+                    <h3>粉桃草莓塔</h3>
+                    <p>嚴選大湖草莓搭配手工酥脆塔皮，酸甜的幸福秘密。</p>
+                    <span class="price">$ 180</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-img-placeholder">🧁</div>
+                    <h3>奶油米色達克瓦茲</h3>
+                    <p>外酥內軟的豐富層次，最適合午後的日常小確幸。</p>
+                    <span class="price">$ 90</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="order-section">
+        <div class="container">
+            <h2 class="section-title">安心預訂流程</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h4>挑選甜點</h4>
+                    <p>瀏覽精選菜單，挑選您的專屬甜蜜。</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h4>填寫資料</h4>
+                    <p>填寫安心預訂表單，選擇取貨時間。</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h4>溫暖送達</h4>
+                    <p>美味新鮮現做，完好傳遞到您手中。</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="home4.html" class="btn-secondary">立即線上預訂</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 甜秘密 Sweet Secret. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
